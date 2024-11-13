@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configuration>
+	<feature automatic="selected" name="PaymentProcessingTask1"/>
+	<feature automatic="selected" manual="selected" name="Base"/>
+	<feature manual="selected" name="CreditCard"/>
+	<feature automatic="selected" manual="selected" name="PaymentMethod"/>
+	<feature manual="selected" name="PayPal"/>
+	<feature manual="selected" name="CryptoCurrency"/>
+	<feature manual="selected" name="BankTransfer"/>
+	<feature manual="selected" name="MobileWallet"/>
+	<feature automatic="selected" manual="selected" name="Security"/>
+	<feature manual="selected" name="Encryption"/>
+	<feature manual="selected" name="Fraud"/>
+	<feature manual="selected" name="TwoFactorAuthentication"/>
+	<feature manual="selected" name="AccessControl"/>
+	<feature manual="selected" name="Tokenization"/>
+	<feature automatic="selected" manual="selected" name="UserInterface"/>
+	<feature manual="selected" name="WebUI"/>
+	<feature manual="selected" name="MobileUI"/>
+	<feature manual="selected" name="Dashboard"/>
+	<feature automatic="selected" manual="selected" name="Notifications"/>
+	<feature manual="selected" name="EmailNotification"/>
+	<feature manual="selected" name="SMSNotication"/>
+	<feature manual="selected" name="PushNotifcaiton"/>
+	<feature automatic="selected" manual="selected" name="Reports"/>
+	<feature manual="selected" name="TransactionHistory"/>
+	<feature manual="selected" name="SalesReport"/>
+	<feature automatic="selected" manual="selected" name="Integration"/>
+	<feature manual="selected" name="ECommercePlatform"/>
+	<feature manual="selected" name="APIAccess"/>
+</configuration>
