@@ -1,62 +1,111 @@
-📲 Payment Processing System
-📄 Project Overview
+####Payment Processing System - Task 2
+###Project Overview
 
-This project implements a Payment Processing System as a software product line, designed to offer flexible configurations tailored to various levels of security, payment methods, and user interfaces. Built with FeatureIDE in Eclipse, the system is modular, allowing for adaptability across different use cases, including basic payment functionality, heightened security, and cryptocurrency support.
-⚙️ Configuration Details
+This project demonstrates the implementation of a Payment Processing System using runtime parameters for variability. The system allows dynamic toggling of features via a runtime.properties file or runtime arguments.
+Key Features Implemented:
 
-###Here are the configurations available in the system, each with its own specific feature set:
+    Encryption: Enables secure data encryption.
+    WebUI: Launches a web-based user interface.
+    SMSNotification: Sends SMS notifications.
+
+The project is designed as a FeatureIDE project with the Runtime Parameters composer, making it modular and adaptable to different configurations.
+Configurations Tested
+
+The system was tested with five typical configurations to verify runtime variability:
 ##1. BasicConfig
 
-    PaymentMethod: CreditCard, BankTransfer
-    Security: Encryption, AccessControl
-    UserInterface: WebUI
-    Purpose: Provides basic payment processing with essential security and a web interface.
+    Features:
+        Encryption: true
+        WebUI: true
+    Purpose: Provides essential security and web interface.
 
 ##2. SecureConfig
 
-    PaymentMethod: CreditCard, PayPal, BankTransfer
-    Security: Encryption, FraudDetection, TwoFactorAuthentication, AccessControl, Tokenization
-    UserInterface: WebUI, MobileUI
-    Notifications: EmailNotification, SMSNotification
-    Purpose: Enhanced configuration with advanced security features, multi-channel user interface, and multiple payment options.
+    Features:
+        Encryption: true
+        WebUI: true
+        SMSNotification: true
+    Purpose: Adds SMS notifications for enhanced communication.
 
 ##3. CryptoConfig
 
-    PaymentMethod: CreditCard, Cryptocurrency
-    Security: Encryption, AccessControl, Tokenization
-    UserInterface: WebUI, MobileUI
-    Purpose: Supports cryptocurrency payments with security enhancements.
+    Features:
+        Encryption: true
+        WebUI: true
+        CryptoCurrency: true
+    Purpose: Supports cryptocurrency payments with secure encryption.
 
 ##4. EnterpriseConfig
 
-    Features: All available features enabled.
-    Purpose: Comprehensive setup suitable for enterprise-level use, covering all payment methods, security measures, and user interfaces.
+    Features:
+        All features enabled.
+    Purpose: Full-feature setup for enterprise use.
 
 ##5. MobileConfig
 
-    PaymentMethod: MobileWallet, PayPal
-    Security: Encryption, AccessControl
-    UserInterface: MobileUI
-    Notifications: PushNotification
-    Purpose: Mobile-optimized configuration with wallet support, a mobile-friendly UI, and push notifications.
+    Features:
+        Encryption: true
+        MobileUI: true
+        SMSNotification: true
+    Purpose: Optimized for mobile platforms.
 
-### Instructions to Run
+###How to Run
+##1. Using Eclipse
 
-Follow these steps to run the Payment Processing System:
+    Open the project in Eclipse with FeatureIDE installed.
+    Navigate to Run > Run Configurations.
+    Under the Arguments tab, provide runtime parameters in the format:
 
-    Open the Project in Eclipse with FeatureIDE installed.
-    Locate the Main Class:
-        Package: Payment Processing Task 1
-  
-    Select the Desired Configuration in the Configuration Editor.
-    Run the Project:
-        The application will adapt to the selected configuration, enabling only the features specified in that setup.
+    Encryption=true WebUI=true SMSNotification=false
 
-### Encountered Bugs
+    Run the program. The output will reflect the enabled features.
 
-    FeatureIDE Editor Display Issue: Initially, certain features were not displaying correctly in the Configuration Editor. Switching to the "Configuration Tree" tab resolved this, allowing all features to be visible and selectable.
-    Feature Selection Consistency: Occasionally, manually selected features showed inconsistencies. This was resolved by double-checking in the Configuration Statistics panel and re-saving the configurations.
+##2. Editing runtime.properties
 
-## External Sources
+    Locate the runtime.properties file in the working directory:
 
-No external code or libraries were used in this project. The implementation was built from scratch, adhering to the project requirements and utilizing Java and FeatureIDE.
+C:\Users\aayus\Documents\Eclipse with IDE Feature\workspace\Payment Processing Task 1
+
+Edit the file to set desired features, e.g.:
+
+    Encryption=true
+    WebUI=true
+    SMSNotification=true
+
+    Save the file and re-run the program.
+
+Note: Changes in runtime.properties may not always persist due to internal program logic prioritizing runtime arguments.
+Errors Encountered
+
+    #Property Reset Issue:
+        Manual edits to runtime.properties were sometimes overwritten during execution.
+        Workaround: Use runtime arguments via Eclipse for consistent results.
+
+    #Runtime Argument Validation:
+        Invalid arguments (e.g., Encryption=abc) caused errors.
+        Fix: Improved error handling in PropertyManager.initialize.
+
+    #File Location Confusion:
+        The program requires runtime.properties in the working directory.
+        Fix: Debug messages added to confirm file location.
+
+##Development Insights
+
+    #Parameter Implementation:
+        Features (Encryption, WebUI, SMSNotification) were implemented one by one, ensuring proper toggling and validation.
+
+    #Feature Model:
+        Concrete features: Encryption, WebUI, SMSNotification.
+        Abstract features: All other domain features (e.g., PushNotification, MobileUI).
+
+    #Configuration Behavior:
+        Configurations behaved as expected, with no unexpected overlaps.
+
+##External Sources
+
+    FeatureIDE Documentation: FeatureIDE GitHub
+    Example Projects: HelloWorld-RuntimeParameters, HelloWorld-RuntimeProperties.
+
+##Conclusion
+
+The project successfully demonstrates runtime variability using the runtime.properties file and runtime arguments. While the manual property editing feature had limitations, runtime configurations worked flawlessly, showcasing the flexibility and modularity of the system.

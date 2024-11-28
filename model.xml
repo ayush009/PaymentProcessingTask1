@@ -62,26 +62,26 @@
 				<feature name="EmailNotification">
 					<description>Sends email notifications to users for transactions.</description>
 				</feature>
-				<feature name="SMSNotication">
+				<feature name="SMSNotification">
 					<description>Sends SMS notifications to users.</description>
 				</feature>
-				<feature name="PushNotifcaiton">
+				<feature name="PushNotification">
 					<description>Sends push notifications for real-time updates.</description>
 				</feature>
 			</and>
 			<and name="Reports">
-				<feature name="TransactionHistory">
+				<feature abstract="true" name="TransactionHistory">
 					<description>Provides a history of all transactions.</description>
 				</feature>
-				<feature name="SalesReport">
+				<feature abstract="true" name="SalesReport">
 					<description>Generates reports on sales performance.</description>
 				</feature>
 			</and>
 			<and name="Integration">
-				<feature name="ECommercePlatform">
+				<feature abstract="true" name="ECommercePlatform">
 					<description>Integrates with e-commerce platforms like Shopify or WooCommerce.</description>
 				</feature>
-				<feature name="APIAccess"/>
+				<feature abstract="true" name="APIAccess"/>
 			</and>
 		</and>
 	</struct>

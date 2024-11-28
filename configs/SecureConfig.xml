@@ -2,10 +2,10 @@
 <configuration>
 	<feature automatic="selected" name="PaymentProcessingTask1"/>
 	<feature automatic="selected" name="Base"/>
-	<feature manual="selected" name="CreditCard"/>
 	<feature automatic="selected" name="PaymentMethod"/>
 	<feature manual="selected" name="PayPal"/>
 	<feature name="CryptoCurrency"/>
+	<feature manual="selected" name="CreditCard"/>
 	<feature manual="selected" name="BankTransfer"/>
 	<feature name="MobileWallet"/>
 	<feature automatic="selected" name="Security"/>
@@ -20,8 +20,8 @@
 	<feature name="Dashboard"/>
 	<feature automatic="selected" name="Notifications"/>
 	<feature manual="selected" name="EmailNotification"/>
-	<feature manual="selected" name="SMSNotication"/>
-	<feature name="PushNotifcaiton"/>
+	<feature manual="selected" name="SMSNotification"/>
+	<feature name="PushNotification"/>
 	<feature name="Reports"/>
 	<feature name="TransactionHistory"/>
 	<feature name="SalesReport"/>
