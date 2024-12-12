@@ -18,8 +18,8 @@
 	<feature manual="selected" name="WebUI"/>
 	<feature manual="selected" name="MobileUI"/>
 	<feature manual="selected" name="Dashboard"/>
-	<feature automatic="selected" manual="selected" name="Notifications"/>
-	<feature manual="selected" name="EmailNotification"/>
+	<feature name="Notifications"/>
+	<feature name="EmailNotification"/>
 	<feature name="SMSNotification"/>
 	<feature name="PushNotification"/>
 	<feature automatic="selected" manual="selected" name="Reports"/>

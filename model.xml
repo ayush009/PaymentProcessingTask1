@@ -14,19 +14,19 @@
 		<and abstract="true" mandatory="true" name="PaymentProcessingTask1">
 			<feature name="Base"/>
 			<and name="PaymentMethod">
-				<feature name="PayPal">
+				<feature abstract="true" name="PayPal">
 					<description>Supports PayPal transactions.</description>
 				</feature>
-				<feature name="CryptoCurrency">
+				<feature abstract="true" name="CryptoCurrency">
 					<description>Allows cryptocurrency payments like Bitcoin or Ethereum.</description>
 				</feature>
-				<feature name="CreditCard">
+				<feature abstract="true" name="CreditCard">
 					<description>Allows payments using credit card providers.</description>
 				</feature>
-				<feature name="BankTransfer">
+				<feature abstract="true" name="BankTransfer">
 					<description>Supports direct bank transfers.</description>
 				</feature>
-				<feature name="MobileWallet">
+				<feature abstract="true" name="MobileWallet">
 					<description>Integration with mobile wallets such as Apple Pay and Google Pay.</description>
 				</feature>
 			</and>
@@ -34,16 +34,16 @@
 				<feature name="Encryption">
 					<description>Encrypts transaction data for secure processing.</description>
 				</feature>
-				<feature name="Fraud">
+				<feature abstract="true" name="Fraud">
 					<description>Detects and prevents potential fraud in transactions.</description>
 				</feature>
-				<feature name="TwoFactorAuthentication">
+				<feature abstract="true" name="TwoFactorAuthentication">
 					<description>Adds a second layer of security for user authentication.</description>
 				</feature>
-				<feature name="AccessControl">
+				<feature abstract="true" name="AccessControl">
 					<description>Manages user roles and access levels for the system.</description>
 				</feature>
-				<feature name="Tokenization">
+				<feature abstract="true" name="Tokenization">
 					<description>Replaces sensitive data with a unique identifier or token.</description>
 				</feature>
 			</and>
@@ -51,21 +51,21 @@
 				<feature name="WebUI">
 					<description>Interface for web-based transactions.</description>
 				</feature>
-				<feature name="MobileUI">
+				<feature abstract="true" name="MobileUI">
 					<description>Interface optimized for mobile devices.</description>
 				</feature>
-				<feature name="Dashboard">
+				<feature abstract="true" name="Dashboard">
 					<description>Provides an overview dashboard for administrators.</description>
 				</feature>
 			</and>
 			<and name="Notifications">
-				<feature name="EmailNotification">
+				<feature abstract="true" name="EmailNotification">
 					<description>Sends email notifications to users for transactions.</description>
 				</feature>
 				<feature name="SMSNotification">
 					<description>Sends SMS notifications to users.</description>
 				</feature>
-				<feature name="PushNotification">
+				<feature abstract="true" name="PushNotification">
 					<description>Sends push notifications for real-time updates.</description>
 				</feature>
 			</and>
@@ -73,7 +73,7 @@
 				<feature abstract="true" name="TransactionHistory">
 					<description>Provides a history of all transactions.</description>
 				</feature>
-				<feature abstract="true" name="SalesReport">
+				<feature name="SalesReport">
 					<description>Generates reports on sales performance.</description>
 				</feature>
 			</and>

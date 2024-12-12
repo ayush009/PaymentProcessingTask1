@@ -1,73 +1,68 @@
 package properties;
+import java.util.Base64;
+
+
 
 public class Main {
 
     public static void main(String[] args) {
-        // Initialize runtime parameters from arguments
-        PropertyManager.initialize(args);
 
-        // Check and execute features based on runtime parameters
-        if (PropertyManager.getProperty("Encryption")) {
-            enableEncryption();
-        }
+        // Feature-specific logic using preprocessor directives
 
-        if (PropertyManager.getProperty("WebUI")) {
-            System.out.println("WebUI is set to: " + PropertyManager.getProperty("WebUI"));
-            launchWebUI();
-        } else {
-            System.out.println("WebUI feature is disabled.");
-        }
+        //#ifdef Encryption
+        enableEncryption();
+        //#endif
 
-        if (PropertyManager.getProperty("SMSNotification")) {
-            enableSMSNotifications();
-        } else {
-            System.out.println("SMS Notifications are disabled.");
-        }
+        //#ifdef WebUI
+        launchWebUI();
+        //#endif
 
-        // Save the updated runtime properties
-        PropertyManager.saveProperties();
+        //#ifdef SMSNotification
+        enableSMSNotifications();
+        //#endif
 
-        // Print all currently active properties
-        System.out.println("\n--- Current Properties ---");
-        PropertyManager.printProperties();
+        //#ifdef Reports
+        generateReports();
+        //#endif
     }
 
-    // Encryption logic
+    //#ifdef Encryption
     private static void enableEncryption() {
         System.out.println("Encryption feature enabled.");
-
-        // Example encryption logic
         String plaintext = "SensitiveData";
-        String encrypted = java.util.Base64.getEncoder().encodeToString(plaintext.getBytes());
+        String encrypted = Base64.getEncoder().encodeToString(plaintext.getBytes());
         System.out.println("Encrypted Data: " + encrypted);
-
-        // Decryption logic
-        String decrypted = new String(java.util.Base64.getDecoder().decode(encrypted));
+        String decrypted = new String(Base64.getDecoder().decode(encrypted));
         System.out.println("Decrypted Data: " + decrypted);
     }
+    //#endif
 
-    // Web UI simulation
+    //#ifdef WebUI
     private static void launchWebUI() {
         System.out.println("WebUI feature enabled and launched.");
-        
-        // Simulate a console-based UI
         System.out.println("Welcome to the Payment Processing System!");
         System.out.println("1. Process Payment");
         System.out.println("2. View Reports");
         System.out.println("3. Exit");
         System.out.println("Please select an option:");
     }
+    //#endif
 
-    // SMS Notification logic
+    //#ifdef SMSNotification
     private static void enableSMSNotifications() {
         System.out.println("SMS Notifications feature enabled.");
-
-        // Simulate sending SMS
         String phoneNumber = "+123456789";
         String message = "Your transaction is complete.";
         System.out.println("Sending SMS to " + phoneNumber + ": " + message);
-
-        // Simulated delivery confirmation
         System.out.println("SMS sent successfully.");
     }
+    //#endif
+
+    //#ifdef Reports
+    private static void generateReports() {
+        System.out.println("Reports feature enabled.");
+        System.out.println("Generating monthly sales report...");
+        System.out.println("Report generated successfully!");
+    }
+    //#endif
 }

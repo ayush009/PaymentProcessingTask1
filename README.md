@@ -1,125 +1,155 @@
-#####Payment Processing System - Task 2
+####Payment Processing System - Task 2
 ###Project Overview
 
-This project demonstrates the implementation of a Payment Processing System using runtime parameters for variability. The system allows dynamic toggling of features via a runtime.properties file or runtime arguments, providing flexibility and modularity.
-Key Features Implemented
+##This project demonstrates the implementation of a Payment Processing System using preprocessors to enable and disable features at compile time. The system supports variability through configurations defined in FeatureIDE, with at least 4 concrete features being implemented:
 
-    ##Encryption:
-    Enables secure data encryption using Base64 encoding. Demonstrates encryption and decryption of sensitive data.
+    #Encryption
+    #WebUI
+    #SMSNotification
+    #Reports
 
-    ##WebUI:
-    Launches a menu-driven, console-based user interface for interacting with the system. Options include processing payments and viewing reports.
-
-    ##SMSNotification:
-    Simulates sending SMS notifications to users, displaying the recipient's number, message, and delivery confirmation.
-
-The project is built using FeatureIDE with the Runtime Parameters composer, ensuring a modular architecture adaptable to multiple configurations.
+##The project illustrates how preprocessors can be leveraged to manage features more efficiently, ensuring modularity and avoiding dead code.
 Configurations Tested
 
-The system was validated with five typical configurations, showcasing the runtime variability:
-##1. BasicConfig
+###The system was tested with the following configurations:
+#1. BasicConfig
 
-    Features:
-        Encryption: true
-        WebUI: true
-    Purpose: Provides essential security and a basic web interface.
+    Features Enabled: Encryption, WebUI
+    Purpose: Provides essential security and a basic web interface for users.
+    Output Highlights:
+        Encryption enabled with data encryption and decryption.
+        WebUI launched with the user interface.
 
-##2. SecureConfig
+#2. SecureConfig
 
-    Features:
-        Encryption: true
-        WebUI: true
-        SMSNotification: true
-    Purpose: Adds SMS notifications for enhanced user communication.
+    Features Enabled: Encryption, WebUI, SMSNotification
+    Purpose: Adds SMS notifications for enhanced communication.
+    Output Highlights:
+        Encryption and WebUI features as in BasicConfig.
+        SMS notifications feature enabled and successfully sends SMS.
 
-##3. CryptoConfig
+#3. CryptoConfig
 
-    Features:
-        Encryption: true
-        WebUI: true
-        CryptoCurrency: true
+    Features Enabled: Encryption, WebUI, CryptoCurrency
     Purpose: Supports cryptocurrency payments with secure encryption.
+    Output Highlights:
+        Placeholder for CryptoCurrency functionality.
 
-##4. EnterpriseConfig
+#4. EnterpriseConfig
 
-    Features:
-        All features enabled.
-    Purpose: Full-feature setup suitable for enterprise use.
+    Features Enabled: All features.
+    Purpose: Full-feature setup for enterprise-level payment systems.
+    Output Highlights:
+        All features enabled, including encryption, WebUI, SMSNotification, and Reports.
 
-##5. MobileConfig
+#5. MobileConfig
 
-    Features:
-        Encryption: true
-        MobileUI: true
-        SMSNotification: true
-    Purpose: Optimized for mobile platforms with SMS support.
+    Features Enabled: Encryption, SMSNotification, MobileUI
+    Purpose: Optimized for mobile platforms with notifications.
+    Output Highlights:
+        Encryption and SMS notifications enabled.
+        Placeholder for MobileUI functionality.
 
-###How to Run
-##1. Using Eclipse
+###Implemented Features
+#1. Encryption
+
+    Functionality:
+        Encrypts sensitive data using Base64 encoding.
+        Decrypts data for secure transmission.
+    Example Output:
+
+    Encryption feature enabled.
+    Encrypted Data: U2Vuc2l0aXZlRGF0YQ==
+    Decrypted Data: SensitiveData
+
+#2. WebUI
+
+    Functionality:
+        Simulates a console-based user interface.
+        Displays options such as "Process Payment," "View Reports," and "Exit."
+    Example Output:
+
+    WebUI feature enabled and launched.
+    Welcome to the Payment Processing System!
+    1. Process Payment
+    2. View Reports
+    3. Exit
+    Please select an option:
+
+#3. SMSNotification
+
+    Functionality:
+        Simulates sending SMS notifications.
+        Sends a mock transaction confirmation message to a specified phone number.
+    Example Output:
+
+    SMS Notifications feature enabled.
+    Sending SMS to +123456789: Your transaction is complete.
+    SMS sent successfully.
+
+#4. Reports
+
+    Functionality:
+        Generates a mock monthly sales report.
+    Example Output:
+
+    Reports feature enabled.
+    Generating monthly sales report...
+    Report generated successfully!
+
+##How to Run
+#1. Using Configurations in Eclipse
 
     Open the project in Eclipse with FeatureIDE installed.
-    Navigate to Run > Run Configurations.
-    Under the Arguments tab, provide runtime parameters in the format:
+    Select a configuration (e.g., BasicConfig, SecureConfig) from the Configuration Editor.
+    Run the program. The output will reflect the features enabled in the selected configuration.
 
-    Encryption=true WebUI=true SMSNotification=false
+#2. Modifying the runtime.properties File
 
-    Run the program. The output will reflect the enabled features.
-
-##2. Editing runtime.properties
-
-    Locate the runtime.properties file in the working directory:
-
-C:\Users\aayus\Documents\Eclipse with IDE Feature\workspace\Payment Processing Task 1
-
-Edit the file to set desired features, e.g.:
+    Locate the runtime.properties file in the project directory.
+    Modify the feature values (true or false) as needed, e.g.:
 
     Encryption=true
     WebUI=true
-    SMSNotification=true
+    SMSNotification=false
+    Reports=true
 
     Save the file and re-run the program.
 
-    Note: Changes in runtime.properties may not persist if runtime arguments are used, as they take precedence.
+##Errors Encountered
 
-Errors Encountered
-##1. Property Reset Issue:
+    Base64 Error:
+        Issue: Errors in Base64 usage due to incorrect imports.
+        Fix: Imported java.util.Base64.
 
-    Problem: Manual edits to runtime.properties were sometimes overwritten during execution.
-    Workaround: Use runtime arguments via Eclipse for consistent results.
+    Manual Changes in runtime.properties Overwritten:
+        Issue: Properties reverted unexpectedly.
+        Fix: Ensured the program does not overwrite unchanged properties.
 
-##2. Runtime Argument Validation:
-
-    Problem: Invalid arguments (e.g., Encryption=abc) caused errors.
-    Fix: Added improved error handling in PropertyManager.initialize.
-
-##3. File Location Confusion:
-
-    Problem: The program requires runtime.properties in the working directory.
-    Fix: Added debug messages to confirm the file's location during execution.
+    Preprocessor Challenges:
+        Issue: Managing nested annotations in FeatureIDE.
+        Fix: Simplified preprocessor logic to reduce complexity.
 
 Development Insights
-##1. Parameter Implementation:
 
-    Features (Encryption, WebUI, SMSNotification) were implemented incrementally to ensure proper toggling and validation.
+    Preprocessor Advantages:
+        Improved modularity and reduced runtime overhead.
+        Features not selected in the configuration are excluded from compilation, avoiding dead code.
 
-##2. Feature Model:
+    Features Implementation:
+        Implemented Encryption, WebUI, SMSNotification, and Reports with preprocessor directives.
 
-    Concrete Features:
-        Encryption, WebUI, SMSNotification.
-    Abstract Features:
-        All other domain features (e.g., PushNotification, MobileUI, Dashboard).
+    Localization of Feature Logic:
+        Logic for each feature is centralized in corresponding methods, e.g., enableEncryption, launchWebUI.
 
-##3. Configuration Behavior:
+    Presence Conditions:
+        No complex presence conditions were identified due to a clear separation of feature logic.
 
-    All configurations behaved as expected, with no unexpected overlaps or errors.
+##External Sources
 
-###External Sources
+    FeatureIDE Documentation: Official documentation and example projects.
+    Java Documentation: For Base64 encoding and other utilities.
 
-    FeatureIDE Documentation: FeatureIDE GitHub
-    Example Projects:
-        HelloWorld-RuntimeParameters
-        HelloWorld-RuntimeProperties
+##Conclusion
 
-###Conclusion
-
-The project successfully demonstrates runtime variability using the runtime.properties file and runtime arguments. While manual editing of properties had limitations, runtime configurations worked flawlessly. This project showcases the flexibility and modularity of the system, providing a robust example of feature variability in a software product line.
+The Payment Processing System demonstrates the effective use of preprocessors for feature variability. By enabling and disabling features at compile time, the project ensures efficient code management and modularity, showcasing the advantages of preprocessor directives over runtime parameters.

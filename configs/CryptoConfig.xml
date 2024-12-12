@@ -2,29 +2,29 @@
 <configuration>
 	<feature automatic="selected" name="PaymentProcessingTask1"/>
 	<feature name="Base"/>
-	<feature automatic="selected" name="PaymentMethod"/>
+	<feature name="PaymentMethod"/>
 	<feature name="PayPal"/>
-	<feature manual="selected" name="CryptoCurrency"/>
-	<feature manual="selected" name="CreditCard"/>
+	<feature name="CryptoCurrency"/>
+	<feature name="CreditCard"/>
 	<feature name="BankTransfer"/>
 	<feature name="MobileWallet"/>
 	<feature automatic="selected" name="Security"/>
 	<feature manual="selected" name="Encryption"/>
 	<feature name="Fraud"/>
 	<feature name="TwoFactorAuthentication"/>
-	<feature manual="selected" name="AccessControl"/>
-	<feature manual="selected" name="Tokenization"/>
+	<feature name="AccessControl"/>
+	<feature name="Tokenization"/>
 	<feature automatic="selected" name="UserInterface"/>
 	<feature manual="selected" name="WebUI"/>
-	<feature manual="selected" name="MobileUI"/>
+	<feature name="MobileUI"/>
 	<feature name="Dashboard"/>
 	<feature name="Notifications"/>
 	<feature name="EmailNotification"/>
 	<feature name="SMSNotification"/>
 	<feature name="PushNotification"/>
-	<feature name="Reports"/>
+	<feature automatic="selected" name="Reports"/>
 	<feature name="TransactionHistory"/>
-	<feature name="SalesReport"/>
+	<feature manual="selected" name="SalesReport"/>
 	<feature name="Integration"/>
 	<feature name="ECommercePlatform"/>
 	<feature name="APIAccess"/>
