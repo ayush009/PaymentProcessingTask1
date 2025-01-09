@@ -18,9 +18,9 @@
 	<feature manual="selected" name="WebUI"/>
 	<feature name="MobileUI"/>
 	<feature name="Dashboard"/>
-	<feature name="Notifications"/>
+	<feature automatic="selected" name="Notifications"/>
 	<feature name="EmailNotification"/>
-	<feature name="SMSNotification"/>
+	<feature manual="selected" name="SMSNotification"/>
 	<feature name="PushNotification"/>
 	<feature automatic="selected" name="Reports"/>
 	<feature name="TransactionHistory"/>

@@ -34,10 +34,10 @@
 				<feature name="Encryption">
 					<description>Encrypts transaction data for secure processing.</description>
 				</feature>
-				<feature abstract="true" name="Fraud">
+				<feature name="Fraud">
 					<description>Detects and prevents potential fraud in transactions.</description>
 				</feature>
-				<feature abstract="true" name="TwoFactorAuthentication">
+				<feature name="TwoFactorAuthentication">
 					<description>Adds a second layer of security for user authentication.</description>
 				</feature>
 				<feature abstract="true" name="AccessControl">

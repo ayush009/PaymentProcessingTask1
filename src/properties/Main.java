@@ -1,8 +1,6 @@
 package properties;
 import java.util.Base64;
 
-
-
 public class Main {
 
     public static void main(String[] args) {
@@ -23,6 +21,14 @@ public class Main {
 
         //#ifdef Reports
         generateReports();
+        //#endif
+
+        //#ifdef Fraud
+        enableFraud();
+        //#endif
+
+        //#ifdef TwoFactorAuthentication
+        enableTwoFactorAuthentication();
         //#endif
     }
 
@@ -65,4 +71,22 @@ public class Main {
         System.out.println("Report generated successfully!");
     }
     //#endif
+
+  //#ifdef Fraud
+    private static void enableFraud() {
+        System.out.println("Fraud feature enabled.");
+        System.out.println("Analyzing transactions for fraud...");
+        System.out.println("No fraudulent transactions detected.");
+    }
+    //#endif
+
+    //#ifdef TwoFactorAuthentication
+    private static void enableTwoFactorAuthentication() {
+        System.out.println("Two-Factor Authentication feature enabled.");
+        System.out.println("Sending OTP to the registered mobile...");
+        System.out.println("OTP verified successfully.");
+    }
+    //#endif
+
+
 }
