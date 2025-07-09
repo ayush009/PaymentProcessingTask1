@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="lib" path="C:/Users/aayus/Documents/Eclipse with IDE Feature/eclipse/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.10.v20240120-1143/jre/lib/jrt-fs.jar"/>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry kind="src" path="/Payment Processing Task 2"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>

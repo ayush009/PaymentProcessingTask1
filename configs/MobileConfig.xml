@@ -10,8 +10,8 @@
 	<feature name="MobileWallet"/>
 	<feature automatic="selected" name="Security"/>
 	<feature manual="selected" name="Encryption"/>
-	<feature name="Fraud"/>
-	<feature name="TwoFactorAuthentication"/>
+	<feature manual="selected" name="Fraud"/>
+	<feature manual="selected" name="TwoFactorAuthentication"/>
 	<feature name="AccessControl"/>
 	<feature name="Tokenization"/>
 	<feature name="UserInterface"/>

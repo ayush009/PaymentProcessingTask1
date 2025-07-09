@@ -2,5 +2,16 @@
 <classpath>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="lib" path="lib/Base.jar"/>
+	<classpathentry kind="lib" path="lib/Encryption.jar"/>
+	<classpathentry kind="lib" path="lib/Fraud.jar"/>
+	<classpathentry kind="lib" path="lib/Notifications.jar"/>
+	<classpathentry kind="lib" path="lib/Reports.jar"/>
+	<classpathentry kind="lib" path="lib/SMSNotification.jar"/>
+	<classpathentry kind="lib" path="lib/SalesReport.jar"/>
+	<classpathentry kind="lib" path="lib/Security.jar"/>
+	<classpathentry kind="lib" path="lib/TwoFactorAuthentication.jar"/>
+	<classpathentry kind="lib" path="lib/UserInterface.jar"/>
+	<classpathentry kind="lib" path="lib/WebUI.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
